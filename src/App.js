@@ -16,7 +16,6 @@ function App() {
   const handleTimerComplete = () => {
     setIsTimerActive(false);
     setSelectedOption(null);
-    alert(`🎉🎉 Your ${selectedOption.label.toLowerCase()} egg is ready! 🎉🎉\n\nEnjoy your perfectly cooked egg! 🍳✨`);
   };
 
   const handleReset = () => {

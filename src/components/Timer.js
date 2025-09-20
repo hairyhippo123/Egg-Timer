@@ -1,14 +1,17 @@
 import React from 'react';
 import { useTimer } from '../hooks/useTimer';
-import { playCompletionSound } from '../utils/soundEffects';
 import TimerDisplay from './TimerDisplay';
 import TimerControls from './TimerControls';
+import CompletionScreen from './CompletionScreen';
 import './Timer.css';
 
 const Timer = ({ duration, label, onComplete, onReset }) => {
+  const [showCompletion, setShowCompletion] = React.useState(false);
+  const [eggType, setEggType] = React.useState('');
+
   const handleComplete = () => {
-    playCompletionSound();
-    onComplete();
+    setEggType(label.toLowerCase().replace('🥚 ', '').replace(' boiled', ''));
+    setShowCompletion(true);
   };
 
   const {
@@ -27,8 +30,30 @@ const Timer = ({ duration, label, onComplete, onReset }) => {
 
   const handleReset = () => {
     resetTimer();
+    setShowCompletion(false);
     onReset();
   };
+
+  const handleStartNew = () => {
+    setShowCompletion(false);
+    resetTimer();
+    // Timer will restart automatically due to useEffect
+  };
+
+  const handleBackToMenu = () => {
+    setShowCompletion(false);
+    onComplete();
+  };
+
+  if (showCompletion) {
+    return (
+      <CompletionScreen
+        eggType={eggType}
+        onStartNew={handleStartNew}
+        onBackToMenu={handleBackToMenu}
+      />
+    );
+  }
 
   return (
     <div className="timer-container">

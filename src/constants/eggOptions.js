@@ -2,7 +2,7 @@ export const EGG_OPTIONS = [
   { 
     id: 'soft', 
     label: '🥚 Soft Boiled', 
-    duration: 5 * 60, // 5 minutes in seconds
+    duration: 5, // 5 minutes in seconds
     color: '#ff9a9e',
     description: 'Perfect for dipping toast soldiers!'
   },

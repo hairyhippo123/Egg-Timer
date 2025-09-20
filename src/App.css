@@ -126,7 +126,8 @@ body::after {
   border: 3px solid #ffd93d;
   animation: bounceIn 1s ease-out 0.3s both;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  min-height: 400px;
 }
 
 .app-main::before {
